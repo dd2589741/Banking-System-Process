@@ -1,0 +1,100 @@
+import java.util.Scanner;
+
+ class BankAccount {
+    private String name;
+    private double balance;
+
+    public BankAccount(String name, double initialBalance) {
+        this.name = name;
+        this.balance = initialBalance;
+    }
+
+    // Deposit money
+    public void deposit(double amount) {
+        balance += amount;
+        System.out.println("₹" + amount + " deposited successfully.");
+    }
+
+    // Withdraw money
+    public void withdraw(double amount) {
+        if (amount > balance) {
+            System.out.println("Insufficient balance!");
+        } else {
+            balance -= amount;
+            System.out.println("₹" + amount + " withdrawn successfully.");
+        }
+    }
+
+    // Transfer money
+    public void transfer(BankAccount receiver, double amount) {
+        if (amount > balance) {
+            System.out.println("Transfer failed! Not enough balance.");
+        } else {
+            balance -= amount;
+            receiver.deposit(amount);
+            System.out.println("₹" + amount + " transferred to " + receiver.name + ".");
+        }
+    }
+
+    // Check balance
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+public class BankingSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Create two sample accounts
+        BankAccount acc1 = new BankAccount("Dani", 5000);
+        BankAccount acc2 = new BankAccount("Rahul", 3000);
+
+        while (true) {
+            System.out.println("\n---- BANKING SYSTEM ----");
+            System.out.println("1. Deposit");
+            System.out.println("2. Withdraw");
+            System.out.println("3. Transfer");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Exit");
+            System.out.print("Choose an option: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter amount to deposit: ");
+                    acc1.deposit(sc.nextDouble());
+                    break;
+
+                case 2:
+                    System.out.print("Enter amount to withdraw: ");
+                    acc1.withdraw(sc.nextDouble());
+                    break;
+
+                case 3:
+                    System.out.print("Enter amount to transfer to Rahul: ");
+                    acc1.transfer(acc2, sc.nextDouble());
+                    break;
+
+                case 4:
+                    System.out.println("Balance of " + acc1.getName() + ": ₹" + acc1.getBalance());
+                    System.out.println("Balance of " + acc2.getName() + ": ₹" + acc2.getBalance());
+                    break;
+
+                case 5:
+                    System.out.println("Thank you for using the Banking System!");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
+}
+
+    
